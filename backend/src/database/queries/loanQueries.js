@@ -1,0 +1,6 @@
+const findAllLoans = `SELECT p.id, p.usuario_id, p.libro_id, u.nombre AS usuario_nombre, b.titulo AS libro_titulo, p.fecha_prestamo, p.fecha_devolucion, p.estado, p.created_at FROM prestamos p JOIN usuarios u ON p.usuario_id = u.id JOIN libros b ON p.libro_id = b.id ORDER BY p.created_at DESC`;
+const findLoanById = `SELECT id, usuario_id, libro_id, fecha_prestamo, fecha_devolucion, estado, created_at FROM prestamos WHERE id = $1`;
+const findLoansByUser = `SELECT p.id, p.usuario_id, p.libro_id, b.titulo AS libro_titulo, p.fecha_prestamo, p.fecha_devolucion, p.estado, p.created_at FROM prestamos p JOIN libros b ON p.libro_id = b.id WHERE p.usuario_id = $1 ORDER BY p.created_at DESC`;
+const insertLoan = `INSERT INTO prestamos (usuario_id, libro_id, fecha_prestamo, estado) VALUES ($1, $2, NOW(), 'activo') RETURNING id, usuario_id, libro_id, fecha_prestamo, fecha_devolucion, estado, created_at`;
+const updateLoanReturn = `UPDATE prestamos SET estado = 'devuelto', fecha_devolucion = NOW() WHERE id = $1 AND estado = 'activo' RETURNING id, usuario_id, libro_id, fecha_prestamo, fecha_devolucion, estado, created_at`;
+module.exports = { findAllLoans, findLoanById, findLoansByUser, insertLoan, updateLoanReturn };

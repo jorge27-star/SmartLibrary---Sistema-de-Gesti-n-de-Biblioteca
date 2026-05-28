@@ -1,0 +1,32 @@
+-- Script de creación de tablas para el sistema de Biblioteca
+
+CREATE TABLE IF NOT EXISTS usuarios (
+  id SERIAL PRIMARY KEY,
+  nombre VARCHAR(120) NOT NULL,
+  email VARCHAR(160) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  rol VARCHAR(30) NOT NULL DEFAULT 'user',
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS libros (
+  id SERIAL PRIMARY KEY,
+  codigo VARCHAR(100) NOT NULL UNIQUE,
+  titulo VARCHAR(255) NOT NULL,
+  autor VARCHAR(200) NOT NULL,
+  categoria VARCHAR(120) NOT NULL,
+  editorial VARCHAR(200),
+  anio_publicacion INTEGER,
+  stock INTEGER NOT NULL DEFAULT 0,
+  estado VARCHAR(60) NOT NULL DEFAULT 'disponible'
+);
+
+CREATE TABLE IF NOT EXISTS prestamos (
+  id SERIAL PRIMARY KEY,
+  usuario_id INTEGER NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
+  libro_id INTEGER NOT NULL REFERENCES libros(id) ON DELETE CASCADE,
+  fecha_prestamo TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+  fecha_devolucion TIMESTAMP WITH TIME ZONE,
+  estado VARCHAR(60) NOT NULL DEFAULT 'activo',
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);

@@ -1,0 +1,300 @@
+# Despliegue del Sistema — Sistema de Gestión de Biblioteca
+
+# 1. Descripción General
+
+El despliegue del Sistema de Gestión de Biblioteca consiste en la instalación, configuración y ejecución de la aplicación en un entorno local o servidor.
+
+El sistema estará compuesto por:
+
+* frontend
+* backend
+* base de datos PostgreSQL
+
+---
+
+# 2. Tecnologías Utilizadas
+
+## Frontend
+
+* Next.js
+* React
+* TailwindCSS
+
+---
+
+## Backend
+
+* Node.js
+* Express.js
+
+---
+
+## Base de Datos
+
+* PostgreSQL
+
+---
+
+## Herramientas
+
+* Visual Studio Code
+* Git
+* GitHub
+* Postman
+
+---
+
+# 3. Requisitos del Sistema
+
+## Hardware Recomendado
+
+| Recurso    | Recomendación            |
+| ---------- | ------------------------ |
+| RAM        | 8 GB mínimo              |
+| Procesador | Intel Core i5 o superior |
+| Espacio    | 10 GB libres             |
+
+---
+
+## Software Requerido
+
+* Node.js
+* PostgreSQL
+* Git
+* Visual Studio Code
+
+---
+
+# 4. Instalación del Proyecto
+
+---
+
+# 4.1 Clonar Repositorio
+
+```bash id="4f1s9y"
+git clone https://github.com/usuario/sistema-biblioteca.git
+```
+
+---
+
+# 4.2 Ingresar al Proyecto
+
+```bash id="lwxv93"
+cd sistema-biblioteca
+```
+
+---
+
+# 4.3 Instalar Dependencias Backend
+
+```bash id="t1u5eb"
+cd backend
+npm install
+```
+
+---
+
+# 4.4 Instalar Dependencias Frontend
+
+```bash id="g7a2bq"
+cd frontend
+npm install
+```
+
+---
+
+# 5. Configuración de Variables de Entorno
+
+---
+
+# Backend `.env`
+
+```env id="1ehd0t"
+PORT=3001
+
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=biblioteca_db
+DB_USER=postgres
+DB_PASSWORD=123456
+
+JWT_SECRET=secret_key
+```
+
+---
+
+# Frontend `.env.local`
+
+```env id="sh58p2"
+NEXT_PUBLIC_API_URL=http://localhost:3001/api
+```
+
+---
+
+# 6. Configuración de PostgreSQL
+
+---
+
+# Crear Base de Datos
+
+```sql id="m42t6x"
+CREATE DATABASE biblioteca_db;
+```
+
+---
+
+# Ejecutar Scripts SQL
+
+Ejecutar los scripts definidos en:
+
+```text id="4mjlwm"
+docs/02-base-datos.md
+```
+
+---
+
+# 7. Ejecución del Backend
+
+---
+
+# Iniciar Servidor
+
+```bash id="q5ps1x"
+npm run dev
+```
+
+---
+
+# Resultado Esperado
+
+```text id="j0jnvl"
+Servidor ejecutándose en:
+http://localhost:3001
+```
+
+---
+
+# 8. Ejecución del Frontend
+
+---
+
+# Iniciar Aplicación
+
+```bash id="ow6drg"
+npm run dev
+```
+
+---
+
+# Resultado Esperado
+
+```text id="cazk4q"
+Aplicación ejecutándose en:
+http://localhost:3000
+```
+
+---
+
+# 9. Estructura del Proyecto
+
+```text id="p09m3q"
+SistemaBiblioteca/
+│
+├── docs/
+├── backend/
+├── frontend/
+├── database/
+└── README.md
+```
+
+---
+
+# 10. Despliegue en Producción
+
+El sistema podrá desplegarse utilizando:
+
+* Vercel
+* Render
+* Railway
+
+---
+
+# 11. Despliegue del Frontend
+
+## Plataforma Recomendada
+
+Vercel
+
+---
+
+## Pasos
+
+1. Subir proyecto a GitHub
+2. Conectar repositorio con Vercel
+3. Configurar variables de entorno
+4. Desplegar aplicación
+
+---
+
+# 12. Despliegue del Backend
+
+## Plataforma Recomendada
+
+Render
+
+---
+
+## Pasos
+
+1. Crear servicio web
+2. Conectar repositorio
+3. Configurar variables de entorno
+4. Ejecutar despliegue
+
+---
+
+# 13. Seguridad del Sistema
+
+Durante el despliegue se deberá:
+
+* proteger variables de entorno
+* utilizar JWT
+* cifrar contraseñas
+* restringir acceso administrativo
+
+---
+
+# 14. Mantenimiento
+
+El sistema permitirá:
+
+* actualización de módulos
+* corrección de errores
+* ampliación de funcionalidades
+* mantenimiento preventivo
+
+---
+
+# 15. Respaldo de Base de Datos
+
+Se recomienda realizar respaldos periódicos mediante:
+
+```bash id="yj1uxw"
+pg_dump biblioteca_db > respaldo.sql
+```
+
+---
+
+# 16. Futuras Mejoras
+
+* despliegue automático CI/CD
+* Docker
+* monitoreo del sistema
+* logs avanzados
+* balanceo de carga
+
+---
+
+# 17. Conclusión
+
+El despliegue del Sistema de Gestión de Biblioteca permitirá ejecutar la aplicación de manera organizada y segura, facilitando su instalación, mantenimiento y futura escalabilidad.
